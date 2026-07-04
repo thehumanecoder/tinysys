@@ -150,7 +150,7 @@ async fn get_metrics(
     let pid = Pid::from(std::process::id() as usize);
     let daemon_mem = sys.process(pid).map(|p| p.memory()).unwrap_or(0);
 
-    // ─── THE FIX: Cache the length beforehand ───────────────────────────
+    // ─── THE FIX: Cache the length beforehand 
     let apps_count = state.apps.len().max(1) as u64;
 
     // Dynamic sizing mapping per sandboxed isolate footprint
