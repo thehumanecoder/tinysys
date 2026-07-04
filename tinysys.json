@@ -1,0 +1,24 @@
+{
+  "application": {
+    "name": "tinysys-core",
+    "version": "1.0.0"
+  },
+  "routes": [
+    {
+      "path": "/api/v1/process",
+      "module": "./modules/python_api.wasm",
+      "entrypoint": "main",
+      "method": "POST"
+    }
+  ],
+  "resources": {
+    "max_memory_pages": 32,
+    "execution_timeout_ms": 200,
+    "fuel_limit": 150000
+  },
+  "capabilities": {
+    "allow_stdout": true,
+    "allow_env_vars": ["APP_ENV"],
+    "allow_filesystem": true
+  }
+}
