@@ -1,15 +1,24 @@
 [package]
+name = "tinysys-workspace"
+version = "1.0.0"
+edition = "2021"
+
+[[bin]]
 name = "tinysys"
-version = "0.1.0"
-edition = "2024"
-default-run = "tinysys"
+path = "src/bin/cli/main.rs"
+
+[[bin]]
+name = "tinysysd"
+path = "src/bin/daemon/main.rs"
 
 [dependencies]
-tokio = { version = "1.38", features = ["full"] }
-wasmtime = "22.0"
-wasmtime-wasi = "22.0"
 axum = "0.7"
+tokio = { version = "1.36", features = ["full"] }
+wasmtime = { version = "22.0", features = ["async", "component-model"] }
+wasmtime-wasi = "22.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 anyhow = "1.0"
 clap = { version = "4.4", features = ["derive"] }
+sysinfo = "0.30" # Used for monitoring CPU/Memory utilization dynamically
+reqwest = { version = "0.11", features = ["blocking", "json"] }

@@ -1,1 +1,4 @@
 /target
+**/*.wasm
+**/*.status
+.DS_Store

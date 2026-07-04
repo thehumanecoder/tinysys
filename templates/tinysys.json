@@ -1,0 +1,19 @@
+{
+  "name": "my-app",
+  "version": "1.0.0",
+  "runtime": "python",
+  "entrypoint": "app.py",
+  "routing": {
+    "path": "/api/v1/run",
+    "method": "POST"
+  },
+  "limits": {
+    "max_memory_mb": 16,
+    "execution_timeout_ms": 200,
+    "fuel_quota": 100000
+  },
+  "permissions": {
+    "allow_stdout": true,
+    "allow_filesystem": ["./data:/sandbox_data"]
+  }
+}
